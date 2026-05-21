@@ -1,0 +1,80 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=Outfit:wght@200;300;400;500;600&display=swap');
+@import "tailwindcss";
+
+:root {
+  --gold: #C8A96E;
+  --gold-light: #E8CFA0;
+  --gold-dark: #8B6914;
+  --obsidian: #080808;
+  --charcoal: #111111;
+  --surface: #181818;
+  --text: #F5F0E8;
+  --text-dim: #AAAAAA;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; overflow-x: hidden; }
+body {
+  background: var(--obsidian);
+  color: var(--text);
+  font-family: 'Outfit', sans-serif;
+  font-weight: 300;
+  letter-spacing: 0.01em;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+.font-display { font-family: 'Cormorant Garamond', serif; }
+.gold-text {
+  background: linear-gradient(135deg, #E8CFA0 0%, #C8A96E 50%, #8B6914 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: #080808; }
+::-webkit-scrollbar-thumb { background: #8B6914; border-radius: 2px; }
+::selection { background: rgba(200,169,110,0.3); color: #fff; }
+.gold-line {
+  width: 60px; height: 1px;
+  background: linear-gradient(90deg, transparent, #C8A96E, transparent);
+  display: inline-block;
+}
+.stat-card {
+  background: linear-gradient(135deg, rgba(200,169,110,0.06) 0%, rgba(200,169,110,0.02) 100%);
+  border: 1px solid rgba(200,169,110,0.15);
+  backdrop-filter: blur(10px);
+}
+.hover-glow:hover {
+  box-shadow: 0 0 40px rgba(200,169,110,0.1);
+  border-color: rgba(200,169,110,0.35) !important;
+}
+
+/* Global container — fixes left-cut issue across all sections */
+.section-container {
+  width: 100%;
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: clamp(1.25rem, 5vw, 3rem);
+  padding-right: clamp(1.25rem, 5vw, 3rem);
+  position: relative;
+}
+
+/* Responsive navbar */
+@media (min-width: 768px) {
+  .mobile-menu-btn { display: none !important; }
+}
+@media (max-width: 767px) {
+  .desktop-nav { display: none !important; }
+}
+
+/* Grid fixes */
+.grid-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+}
+.grid-4-leasing {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
